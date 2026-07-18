@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+
+# IDE
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+
+# Python cache
+.pytest_cache/
+
+# Raw dataset
+data/raw/
+
+# OS files
+.DS_Store
+Thumbs.db
