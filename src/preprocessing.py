@@ -191,6 +191,28 @@ def tokenize(text: str) -> List[str]:
     return tokens
 
 
+def normalize_negations(tokens: List[str]) -> List[str]:
+    """Normalize standalone contraction negation tokens (e.g., "n't", "nt") into "not".
+
+    Args:
+        tokens (List[str]): Input token list.
+
+    Returns:
+        List[str]: Token list with standalone negation tokens converted to "not".
+    """
+    if not isinstance(tokens, list):
+        return []
+
+    normalized_tokens = []
+    for token in tokens:
+        if isinstance(token, str):
+            if token.lower() in {"n't", "nt"}:
+                normalized_tokens.append("not")
+            else:
+                normalized_tokens.append(token)
+    return normalized_tokens
+
+
 def remove_stopwords(tokens: List[str]) -> List[str]:
     """Remove English stopwords from token list while strictly preserving negation words.
 
@@ -249,9 +271,10 @@ def clean_review(text: Optional[str]) -> str:
     6. Remove punctuation (preserving internal apostrophes, numbers, emojis, game names)
     7. Remove extra spaces
     8. Tokenize text into words
-    9. Remove stopwords (preserving negation words)
-    10. Lemmatize tokens
-    11. Return space-joined clean string
+    9. Normalize contraction negations (convert standalone "n't" / "nt" to "not")
+    10. Remove stopwords (preserving negation words)
+    11. Lemmatize tokens
+    12. Return space-joined clean string
 
     Args:
         text (Optional[str]): Raw Steam review text.
@@ -288,14 +311,18 @@ def clean_review(text: Optional[str]) -> str:
     # Step 8: Tokenize
     tokens = tokenize(text)
 
-    # Step 9: Remove stopwords (preserving negations)
+    # Step 9: Normalize contraction negations (e.g. "n't" -> "not")
+    tokens = normalize_negations(tokens)
+
+    # Step 10: Remove stopwords (preserving negations)
     tokens = remove_stopwords(tokens)
 
-    # Step 10: Lemmatize
+    # Step 11: Lemmatize
     tokens = lemmatize(tokens)
 
-    # Step 11: Rejoin tokens into string
+    # Step 12: Rejoin tokens into string
     return " ".join(tokens)
+
 
 
 if __name__ == "__main__":

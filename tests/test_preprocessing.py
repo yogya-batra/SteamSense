@@ -15,6 +15,7 @@ from src.preprocessing import (
     remove_punctuation,
     remove_extra_spaces,
     tokenize,
+    normalize_negations,
     remove_stopwords,
     lemmatize,
     clean_review
@@ -67,6 +68,13 @@ class TestPreprocessing(unittest.TestCase):
         self.assertEqual(tokens, ["cyberpunk", "2077", "is", "awesome"])
         self.assertEqual(tokenize(""), [])
 
+    def test_normalize_negations(self):
+        tokens = ["do", "n't", "is", "n't", "nt", "game"]
+        normalized = normalize_negations(tokens)
+        self.assertEqual(normalized, ["do", "not", "is", "not", "not", "game"])
+        self.assertEqual(normalize_negations(None), [])
+        self.assertEqual(normalize_negations([]), [])
+
     def test_remove_stopwords_preserves_negations(self):
         tokens = ["this", "game", "is", "not", "bad", "and", "don't", "n't", "refund", "never"]
         filtered = remove_stopwords(tokens)
@@ -85,6 +93,14 @@ class TestPreprocessing(unittest.TestCase):
         self.assertIn("game", lemmas)
         self.assertIn("run", lemmas)
 
+    def test_contraction_negation_normalization(self):
+        # Verify "don't" becomes "not" (after "do" is removed as stopword) and "isn't" becomes "not"
+        self.assertEqual(clean_review("don't"), "not")
+        self.assertEqual(clean_review("isn't"), "not")
+        self.assertEqual(clean_review("wasn't"), "not")
+        self.assertEqual(clean_review("didn't"), "not")
+        self.assertEqual(clean_review("doesn't"), "not")
+
     def test_clean_review_pipeline(self):
         # Verify full pipeline
         raw = "   Played Cyberpunk 2077 for 100 hours! It's NOT bad and don't miss it. 10/10! 👍 <br> https://steam.com   "
@@ -95,9 +111,9 @@ class TestPreprocessing(unittest.TestCase):
         self.assertIn("2077", result)
         self.assertIn("100", result)
         self.assertIn("hour", result)  # lemmatized from hours
-        self.assertIn("not", result)   # negation preserved
+        self.assertIn("not", result)   # negation preserved and normalized
         self.assertIn("bad", result)
-        self.assertTrue("don't" in result or "n't" in result) # negation token preserved
+        self.assertNotIn("n't", result) # normalized to "not"
         self.assertIn("miss", result)
         self.assertIn("10", result)
         self.assertIn("👍", result)    # emoji preserved

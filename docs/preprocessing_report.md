@@ -43,7 +43,7 @@ Very good game but feels like it's missing something. Has a cool Minecraft survi
 
 **After Preprocessing:**
 ```text
-good game feel like miss something cool minecraft survival feel also space exploration ship upgrade cool feature bos fight solid fun survival not whole basis game spend good hour learn game another 2 hour try get first planet fix ship acquire fuel space exploration feel pretty fun fuel little burden get get abundance pretty much set ok survival game element multiplayer excite join server n't want set server recommend ilovebacons server website http otherwise starbound great customization long know code example custom armor song weapon overall great game 7 5 10 good game play friend
+good game feel like miss something cool minecraft survival feel also space exploration ship upgrade cool feature bos fight solid fun survival not whole basis game spend good hour learn game another 2 hour try get first planet fix ship acquire fuel space exploration feel pretty fun fuel little burden get get abundance pretty much set ok survival game element multiplayer excite join server not want set server recommend ilovebacons server website http otherwise starbound great customization long know code example custom armor song weapon overall great game 7 5 10 good game play friend
 ```
 
 ### Example 3 (Game: LUFTRAUSERS | Score: 1)
@@ -67,7 +67,7 @@ If you enjoy Final Fantasy for it's game play and job system then this is the ga
 
 **After Preprocessing:**
 ```text
-enjoy final fantasy game play job system game first kind final fantasy 5 one final fantasy x 2 one let not taint review talk new age garbage game simple fun game map ca n't really get lose completely dumbed ne counterpart anyone finish include small rodent music decent couple track really stand not nobou best work early stuff final fantasy iv vi make hate job system grind stay away game prefer final fantasy v entry much better plot job system evolve point could mix job ability still fun change character appearance play dress keep fresh
+enjoy final fantasy game play job system game first kind final fantasy 5 one final fantasy x 2 one let not taint review talk new age garbage game simple fun game map ca not really get lose completely dumbed ne counterpart anyone finish include small rodent music decent couple track really stand not nobou best work early stuff final fantasy iv vi make hate job system grind stay away game prefer final fantasy v entry much better plot job system evolve point could mix job ability still fun change character appearance play dress keep fresh
 ```
 
 ### Example 5 (Game: BioShock Infinite | Score: 1)
