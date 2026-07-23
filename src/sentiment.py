@@ -14,9 +14,7 @@ from typing import Dict, List, Optional, Union
 import nltk
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
 import pandas as pd
-import numpy as np
 import plotly.express as px
-import plotly.graph_objects as go
 from tqdm import tqdm
 
 # Ensure parent directory is in sys.path for flexible script/module execution
@@ -253,7 +251,25 @@ def generate_sentiment_visualizations(
 
     filtered_games = game_stats[game_stats["review_count"] >= 20]
 
-    # 4 & 5. Top 20 Most Positive Games (min 20 reviews)
+    # 4. Top 20 Games by Average Compound Score (min 20 reviews)
+    top_compound_games = filtered_games.sort_values(by="avg_compound", ascending=False).head(20)
+
+    fig_compound_games = px.bar(
+        top_compound_games,
+        x="avg_compound",
+        y="app_name",
+        orientation="h",
+        title="Top 20 Games by Average Compound Score (Min 20 Reviews)",
+        labels={"avg_compound": "Average Compound Score", "app_name": "Game Name"},
+        color="avg_compound",
+        color_continuous_scale="Viridis"
+    )
+    fig_compound_games.update_layout(template="plotly_white", yaxis={"categoryorder": "total ascending"})
+    top_compound_path = os.path.join(output_dir, "top_20_games_compound.html")
+    fig_compound_games.write_html(top_compound_path)
+    created_files.append(top_compound_path)
+
+    # 5. Top 20 Most Positive Games (min 20 reviews)
     top_pos_games = filtered_games.sort_values(by="avg_compound", ascending=False).head(20)
 
     fig_pos_games = px.bar(
@@ -270,11 +286,6 @@ def generate_sentiment_visualizations(
     fig_pos_path = os.path.join(output_dir, "top_20_positive_games.html")
     fig_pos_games.write_html(fig_pos_path)
     created_files.append(fig_pos_path)
-
-    # Also save top_20_games_compound.html
-    top_compound_path = os.path.join(output_dir, "top_20_games_compound.html")
-    fig_pos_games.write_html(top_compound_path)
-    created_files.append(top_compound_path)
 
     # 6. Top 20 Most Negative Games (min 20 reviews)
     top_neg_games = filtered_games.sort_values(by="avg_compound", ascending=True).head(20)
@@ -390,7 +401,7 @@ def generate_sentiment_report(
     report_lines.extend([
         "## Overall Observations and Insights",
         "",
-        r"1. **Strong Positive Skew**: Over 70% of Steam reviews display a positive compound score ($\ge 0.05$). Steam users predominantly post reviews when highly satisfied or enthusiastic about a title.",
+        r"1. **Strong Positive Skew**: Approximately 60% of Steam reviews display a positive compound score (60.45% with compound score $\ge 0.05$). Steam users predominantly post reviews when highly satisfied or enthusiastic about a title.",
         "2. **Negation Normalization Impact**: Preserving negation terms (e.g. *not, never*) and normalizing contractions (e.g. *don't* $\\rightarrow$ *not*) allowed VADER to accurately classify critical reviews containing double negatives or negated praise.",
         "3. **Extreme Reviews & Compound Bounds**: High-scoring positive reviews frequently feature expressive praise, recommendations, and gaming terminology. Highly negative reviews emphasize technical crashes, server issues, and perceived developer neglect.",
         "4. **Neutral Baseline**: Short reviews or meme/code reviews containing minimal descriptive adjectives fall into the neutral threshold range ($-0.05 < \\text{compound} < 0.05$).",

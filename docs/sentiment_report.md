@@ -126,7 +126,7 @@ This is the english launch of a Korean game that has been running for several ye
 
 ## Overall Observations and Insights
 
-1. **Strong Positive Skew**: Over 70% of Steam reviews display a positive compound score ($\ge 0.05$). Steam users predominantly post reviews when highly satisfied or enthusiastic about a title.
+1. **Strong Positive Skew**: Approximately 60% of Steam reviews display a positive compound score (60.45% with compound score $\ge 0.05$). Steam users predominantly post reviews when highly satisfied or enthusiastic about a title.
 2. **Negation Normalization Impact**: Preserving negation terms (e.g. *not, never*) and normalizing contractions (e.g. *don't* $\rightarrow$ *not*) allowed VADER to accurately classify critical reviews containing double negatives or negated praise.
 3. **Extreme Reviews & Compound Bounds**: High-scoring positive reviews frequently feature expressive praise, recommendations, and gaming terminology. Highly negative reviews emphasize technical crashes, server issues, and perceived developer neglect.
 4. **Neutral Baseline**: Short reviews or meme/code reviews containing minimal descriptive adjectives fall into the neutral threshold range ($-0.05 < \text{compound} < 0.05$).
