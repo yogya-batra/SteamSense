@@ -33,6 +33,11 @@ NEGATION_WORDS: Set[str] = {
 # Non-negation contraction and possessive suffixes to filter out if isolated as tokens
 NON_NEGATION_SUFFIXES: Set[str] = {"'s", "'re", "'ve", "'ll", "'d", "'m", "'t", "s"}
 
+# Precompiled Regular Expressions
+URL_PATTERN: re.Pattern = re.compile(r'https?://\S+|www\.\S+|ftp://\S+')
+HTML_TAG_PATTERN: re.Pattern = re.compile(r'<[^>]+>')
+EXTRA_SPACES_PATTERN: re.Pattern = re.compile(r'\s+')
+
 
 def _ensure_nltk_resources() -> None:
     """Check and download required NLTK resource packages quietly if missing."""
@@ -48,6 +53,16 @@ def _ensure_nltk_resources() -> None:
             nltk.data.find(path)
         except LookupError:
             nltk.download(package, quiet=True)
+
+
+# Execute NLTK resource check once at module load time
+_ensure_nltk_resources()
+
+# Global WordNetLemmatizer instance to reuse across calls
+LEMMATIZER: WordNetLemmatizer = WordNetLemmatizer()
+
+# Prebuilt English stopword set preserving sentiment-critical negations
+STOPWORDS: Set[str] = (set(stopwords.words("english")) | NON_NEGATION_SUFFIXES) - NEGATION_WORDS
 
 
 def strip_whitespace(text: str) -> str:
@@ -89,8 +104,7 @@ def remove_urls(text: str) -> str:
     """
     if not isinstance(text, str):
         return ""
-    url_pattern = re.compile(r'https?://\S+|www\.\S+|ftp://\S+')
-    return url_pattern.sub(' ', text)
+    return URL_PATTERN.sub(' ', text)
 
 
 def remove_html_tags(text: str) -> str:
@@ -107,8 +121,7 @@ def remove_html_tags(text: str) -> str:
     # Decode HTML entities like &amp;, &lt;, &gt;, &quot;
     clean_text = html.unescape(text)
     # Strip HTML tags like <br>, <div>, <a href=...>, etc.
-    html_pattern = re.compile(r'<[^>]+>')
-    return html_pattern.sub(' ', clean_text)
+    return HTML_TAG_PATTERN.sub(' ', clean_text)
 
 
 def remove_punctuation(text: str) -> str:
@@ -157,7 +170,7 @@ def remove_extra_spaces(text: str) -> str:
     """
     if not isinstance(text, str):
         return ""
-    return re.sub(r'\s+', ' ', text).strip()
+    return EXTRA_SPACES_PATTERN.sub(' ', text).strip()
 
 
 def tokenize(text: str) -> List[str]:
@@ -171,7 +184,6 @@ def tokenize(text: str) -> List[str]:
     """
     if not isinstance(text, str) or not text.strip():
         return []
-    _ensure_nltk_resources()
     try:
         tokens = word_tokenize(text)
     except Exception:
@@ -191,14 +203,9 @@ def remove_stopwords(tokens: List[str]) -> List[str]:
     if not isinstance(tokens, list):
         return []
 
-    _ensure_nltk_resources()
-    default_stopwords = set(stopwords.words("english"))
-    # Add possessive/isolated contraction suffixes to stopwords, but exclude all negation terms
-    full_stopword_set = (default_stopwords | NON_NEGATION_SUFFIXES) - NEGATION_WORDS
-
     return [
         token for token in tokens
-        if isinstance(token, str) and token.strip() and token.lower() not in full_stopword_set
+        if isinstance(token, str) and token.strip() and token.lower() not in STOPWORDS
     ]
 
 
@@ -214,19 +221,17 @@ def lemmatize(tokens: List[str]) -> List[str]:
     if not isinstance(tokens, list):
         return []
 
-    _ensure_nltk_resources()
-    lemmatizer = WordNetLemmatizer()
     lemmatized_tokens = []
 
     for token in tokens:
         if not isinstance(token, str) or not token:
             continue
         # Attempt verb lemmatization first, fallback to noun lemmatization
-        lemma_v = lemmatizer.lemmatize(token, pos="v")
+        lemma_v = LEMMATIZER.lemmatize(token, pos="v")
         if lemma_v != token:
             lemmatized_tokens.append(lemma_v)
         else:
-            lemma_n = lemmatizer.lemmatize(token, pos="n")
+            lemma_n = LEMMATIZER.lemmatize(token, pos="n")
             lemmatized_tokens.append(lemma_n)
 
     return lemmatized_tokens
