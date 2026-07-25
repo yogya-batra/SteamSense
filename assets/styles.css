@@ -1,0 +1,500 @@
+/* SteamSense Complete Enterprise Light Theme & UI Polish */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Color Variables & Root Tokens */
+:root {
+    --bg-primary: #F8F7F4;
+    --bg-secondary: #F3F0EA;
+    --bg-card: #FFFFFF;
+    --border-color: #E7E2D9;
+    --border-hover: #3B82F6;
+    --text-primary: #222222;
+    --text-secondary: #666666;
+    --text-muted: #8A8A8A;
+    --accent-blue: #3B82F6;
+    --color-positive: #22C55E;
+    --color-negative: #EF4444;
+    --color-warning: #F59E0B;
+    --radius-main: 10px;
+    --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+/* Inline <code> spans (sidebar dataset summary) -- browsers default these to
+   a hardcoded light gray background that ignores page theming entirely. */
+code {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+    border-radius: 4px;
+    padding: 1px 5px;
+}
+
+/* Global Application Styling */
+html, body, [class*="st-"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text-primary) !important;
+}
+
+/* Preserve Streamlit Material Icons */
+.material-symbols-rounded,
+.material-symbols-outlined,
+[data-testid="stSidebarCollapseButton"] *,
+[data-testid="stHeader"] i,
+[class*="material-"] {
+    font-family: 'Material Symbols Rounded', 'Material Icons', sans-serif !important;
+}
+
+.stApp {
+    background-color: var(--bg-primary) !important;
+}
+
+/* Streamlit Header Bar Override */
+header[data-testid="stHeader"] {
+    background-color: var(--bg-primary) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* Header Component */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-main);
+    box-shadow: var(--shadow-subtle);
+    margin-bottom: 16px;
+}
+
+.header-title-box h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.header-title-box p {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin: 2px 0 0 0;
+}
+
+/* Dataset Status Bar */
+.status-bar-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-main);
+    padding: 10px 20px;
+    margin-bottom: 16px;
+}
+
+.status-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.status-label {
+    font-size: 0.725rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+.status-value {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.badge-healthy {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--badge-positive-text);
+    background-color: var(--badge-positive-bg);
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Metric Cards */
+.metric-card-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-main);
+    padding: 14px 18px;
+    box-shadow: var(--shadow-subtle);
+    height: 100%;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.metric-card-box:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--border-hover);
+}
+
+.metric-card-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.metric-card-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.metric-card-status {
+    font-size: 0.775rem;
+    font-weight: 500;
+    margin-top: 4px;
+    color: var(--text-secondary);
+}
+
+.status-positive { color: var(--color-positive); }
+.status-negative { color: var(--color-negative); }
+.status-neutral  { color: var(--text-muted); }
+
+/* Horizontal Filter Toolbar Card */
+.filter-toolbar-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-main);
+    padding: 14px 20px;
+    box-shadow: var(--shadow-subtle);
+    margin-bottom: 16px;
+}
+
+.filter-toolbar-title {
+    font-size: 0.825rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+}
+
+/* Insight Cards */
+.insight-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-main);
+    padding: 16px 20px;
+    box-shadow: var(--shadow-subtle);
+    height: 100%;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.insight-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--border-hover);
+}
+
+.insight-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.insight-card-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background-color: var(--bg-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-blue);
+    font-size: 14px;
+}
+
+.insight-card-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.insight-card-value {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.insight-card-desc {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+/* ==========================================================================
+   Comprehensive Streamlit Component Overrides (Light Enterprise Theme)
+   ========================================================================== */
+
+/* 1. Buttons */
+div.stButton > button, button[kind="primary"], button[kind="secondary"] {
+    background-color: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-main) !important;
+    font-weight: 500 !important;
+    font-size: 0.85rem !important;
+    padding: 6px 14px !important;
+    box-shadow: var(--shadow-subtle) !important;
+    transition: all 0.15s ease-in-out !important;
+}
+
+div.stButton > button:hover, button[kind="primary"]:hover, button[kind="secondary"]:hover {
+    background-color: var(--bg-secondary) !important;
+    border-color: var(--accent-blue) !important;
+    color: var(--accent-blue) !important;
+}
+
+/* 2. Text Inputs & Search Boxes */
+div[data-baseweb="input"], input[type="text"] {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-main) !important;
+    color: var(--text-primary) !important;
+}
+
+div[data-baseweb="input"]:focus-within {
+    border-color: var(--accent-blue) !important;
+}
+
+input::placeholder {
+    color: var(--text-muted) !important;
+}
+
+/* 3. Selectbox & Multiselect Containers */
+div[data-baseweb="select"] {
+    background-color: var(--bg-card) !important;
+    border-radius: var(--radius-main) !important;
+}
+
+div[data-baseweb="select"] > div {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-main) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Multiselect Tags/Chips */
+span[data-baseweb="tag"] {
+    background-color: var(--bg-secondary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 6px !important;
+    color: var(--text-primary) !important;
+}
+
+span[data-baseweb="tag"] span {
+    color: var(--text-primary) !important;
+}
+
+/* 3b. Newer react-aria-based select/combobox internals (selectbox,
+   multiselect, number_input steppers). The dropdown-arrow / stepper-button
+   wrapper divs ship with a hardcoded light background that ignores our
+   theme entirely, so they need an explicit override rather than var(). */
+.react-aria-ComboBox > div:has(button),
+.react-aria-Select > div:has(button) {
+    background-color: transparent !important;
+}
+
+.react-aria-ComboBox button svg,
+.react-aria-Select button svg,
+[data-testid="stNumberInputStepUp"] svg,
+[data-testid="stNumberInputStepDown"] svg {
+    color: var(--text-secondary) !important;
+    fill: var(--text-secondary) !important;
+}
+
+[data-testid="stNumberInputContainer"] {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-main) !important;
+}
+
+[data-testid="stNumberInputField"] {
+    background-color: transparent !important;
+    color: var(--text-primary) !important;
+}
+
+[data-testid="stNumberInputStepUp"],
+[data-testid="stNumberInputStepDown"] {
+    background-color: transparent !important;
+}
+
+/* Dropdown Menu Popovers */
+ul[data-baseweb="menu"], div[data-baseweb="popover"] {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-main) !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08) !important;
+}
+
+li[data-baseweb="menu-item"] {
+    color: var(--text-primary) !important;
+    background-color: var(--bg-card) !important;
+}
+
+li[data-baseweb="menu-item"]:hover, li[data-baseweb="menu-item"][aria-selected="true"] {
+    background-color: var(--bg-secondary) !important;
+    color: var(--accent-blue) !important;
+}
+
+/* 4. Expanders */
+details[data-testid="stExpander"] {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-main) !important;
+    box-shadow: var(--shadow-subtle) !important;
+}
+
+details[data-testid="stExpander"] summary {
+    color: var(--text-primary) !important;
+    font-weight: 600 !important;
+}
+
+/* 5. Dataframes & Tables */
+div[data-testid="stDataFrame"], div[data-testid="stTable"] {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-main) !important;
+    box-shadow: var(--shadow-subtle) !important;
+    overflow: hidden;
+}
+
+/* Dataframe toolbar */
+div[data-testid="stElementToolbar"] {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+/* 5b. Plotly Chart Panels — give floating charts the same card treatment as
+   metric/insight cards so the page reads as one consistent system. */
+div[data-testid="stPlotlyChart"] {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-main);
+    box-shadow: var(--shadow-subtle);
+    padding: 6px;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+div[data-testid="stPlotlyChart"]:hover {
+    box-shadow: var(--shadow-hover);
+    border-color: var(--border-hover);
+}
+
+/* 5c. Segmented Control (sidebar theme toggle) */
+div[data-testid="stButtonGroup"] [role="radiogroup"] {
+    background-color: var(--bg-secondary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-main) !important;
+    padding: 3px !important;
+    gap: 2px !important;
+}
+
+div[data-testid="stButtonGroup"] button {
+    background-color: transparent !important;
+    border: none !important;
+    color: var(--text-secondary) !important;
+    border-radius: 7px !important;
+    transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+div[data-testid="stButtonGroup"] button:hover {
+    color: var(--accent-blue) !important;
+}
+
+div[data-testid="stButtonGroup"] button[aria-checked="true"] {
+    background-color: var(--bg-card) !important;
+    color: var(--accent-blue) !important;
+    box-shadow: var(--shadow-subtle) !important;
+    font-weight: 600 !important;
+}
+
+/* 6. Sidebar Overrides */
+[data-testid="stSidebar"] {
+    background-color: var(--bg-card) !important;
+    border-right: 1px solid var(--border-color) !important;
+}
+
+[data-testid="stSidebar"] .block-container {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+}
+
+.sidebar-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+}
+
+.sidebar-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.sidebar-section-title {
+    font-size: 0.725rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-top: 16px;
+    margin-bottom: 8px;
+}
+
+/* 7. Footer */
+.app-footer {
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-color);
+    margin-top: 32px;
+}
+
+.app-footer a {
+    color: var(--accent-blue);
+    text-decoration: none;
+}
