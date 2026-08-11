@@ -22,6 +22,11 @@ venv/
 # Raw dataset
 data/raw/
 
+# Intermediate processed datasets
+data/processed/steam_reviews_cleaned.csv
+data/processed/steam_reviews_sample.csv
+data/processed/steam_reviews_sentiment.csv
+
 # OS files
 .DS_Store
 Thumbs.db
