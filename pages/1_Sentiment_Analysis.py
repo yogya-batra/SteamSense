@@ -18,7 +18,6 @@ from utils.helpers import format_number, format_percentage, format_score, render
 # 1. Page Configuration
 st.set_page_config(
     page_title="Sentiment Analysis | SteamSense",
-    page_icon="😃",
     layout="wide",
 )
 
@@ -35,7 +34,7 @@ render_sidebar(df)
 st.markdown(
     """
     <div style="padding: 4px 0 16px 0;">
-        <h1 style="font-size: 1.6rem; font-weight: 700; color: var(--text-primary); margin: 0;">😃 VADER Sentiment Analysis & Polarity</h1>
+        <h1 style="font-size: 1.6rem; font-weight: 700; color: var(--text-primary); margin: 0;">VADER Sentiment Analysis & Polarity</h1>
         <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 4px;">
             Deep dive into review sentiment distributions, compound score distributions, game sentiment rankings, and extreme reviews.
         </p>
@@ -45,7 +44,7 @@ st.markdown(
 )
 
 if df is None or df.empty:
-    st.warning("⚠️ Dataset not available. Please verify dataset file.")
+    st.warning("Dataset not available. Please verify dataset file.")
 else:
     total_reviews = len(df)
     counts = df["sentiment_label"].value_counts().to_dict()
@@ -147,7 +146,7 @@ else:
     # Extreme Reviews Inspector
     st.markdown('<div class="filter-toolbar-title">Extreme Reviews Inspector</div>', unsafe_allow_html=True)
 
-    tab_pos, tab_neg = st.tabs(["🟢 Most Positive Reviews (Highest Score)", "🔴 Most Negative Reviews (Lowest Score)"])
+    tab_pos, tab_neg = st.tabs(["Most Positive Reviews (Highest Score)", "Most Negative Reviews (Lowest Score)"])
 
     with tab_pos:
         pos_extreme = df.sort_values(by="compound_score", ascending=False).head(25)

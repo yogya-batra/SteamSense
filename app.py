@@ -23,7 +23,6 @@ from utils.helpers import apply_filters, format_number, render_theme_css
 # 1. Page Configuration (Must be first Streamlit command)
 st.set_page_config(
     page_title=f"{APP_TITLE} - Intelligence Dashboard",
-    page_icon="🎮",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -47,7 +46,7 @@ with header_col1:
         f"""
         <div style="padding: 4px 0 12px 0;">
             <h1 style="font-size: 1.6rem; font-weight: 700; color: var(--text-primary); margin: 0; letter-spacing: -0.02em;">
-                🎮 {APP_TITLE}
+                {APP_TITLE}
             </h1>
             <p style="font-size: 0.875rem; color: var(--text-secondary); margin: 2px 0 0 0;">
                 {APP_SUBTITLE}
@@ -58,7 +57,7 @@ with header_col1:
     )
 
 with header_col2:
-    if st.button("🔄 Refresh Data", use_container_width=True):
+    if st.button("Refresh Data", use_container_width=True):
         st.cache_data.clear()
         st.rerun()
 
@@ -93,7 +92,7 @@ if df is not None and not df.empty:
             </div>
             <div class="status-item">
                 <span class="status-label">Pipeline Status</span>
-                <span class="status-value"><span class="badge-healthy">● Healthy</span></span>
+                <span class="status-value"><span class="badge-healthy">Healthy</span></span>
             </div>
             <div class="status-item">
                 <span class="status-label">Version</span>
@@ -106,7 +105,7 @@ if df is not None and not df.empty:
 
 # 7. Render Metrics Cards
 if df is None or df.empty:
-    st.warning("⚠️ No data available. Please verify dataset file at `data/processed/steam_reviews_topics.csv`.")
+    st.warning("No data available. Please verify dataset file at `data/processed/steam_reviews_topics.csv`.")
 else:
     render_kpi_cards(df)
 
@@ -124,7 +123,7 @@ else:
     )
 
     if filtered_df.empty:
-        st.warning("⚠️ No records match the selected filter criteria.")
+        st.warning("No records match the selected filter criteria.")
     else:
         # Active Filter Banner if applicable
         active_filters = []
@@ -138,7 +137,7 @@ else:
             active_filters.append(f"Keyword: '{filter_choices['search_keyword']}'")
 
         if active_filters:
-            st.info(f"🔍 Filtered subset: **{len(filtered_df):,}** of **{len(df):,}** reviews matching: {', '.join(active_filters)}")
+            st.info(f"Filtered subset: **{len(filtered_df):,}** of **{len(df):,}** reviews matching: {', '.join(active_filters)}")
 
         # 9. 2x2 Plotly Visual Analytics Grid
         row1_col1, row1_col2 = st.columns(2)

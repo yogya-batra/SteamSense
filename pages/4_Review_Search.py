@@ -15,7 +15,6 @@ from utils.helpers import format_number, get_unique_sorted_values, render_theme_
 # 1. Page Configuration
 st.set_page_config(
     page_title="Review Search | SteamSense",
-    page_icon="🔎",
     layout="wide",
 )
 
@@ -32,7 +31,7 @@ render_sidebar(df)
 st.markdown(
     """
     <div style="padding: 4px 0 16px 0;">
-        <h1 style="font-size: 1.6rem; font-weight: 700; color: var(--text-primary); margin: 0;">🔎 Full-Text Review Search Engine</h1>
+        <h1 style="font-size: 1.6rem; font-weight: 700; color: var(--text-primary); margin: 0;">Full-Text Review Search Engine</h1>
         <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 4px;">
             Search raw review texts, filter by sentiment, topic, and compound score range, sort results, and export CSV reports.
         </p>
@@ -42,14 +41,14 @@ st.markdown(
 )
 
 if df is None or df.empty:
-    st.warning("⚠️ Dataset not available. Please verify dataset file.")
+    st.warning("Dataset not available. Please verify dataset file.")
 else:
     # Search Toolbar Controls Container
     st.markdown('<div class="filter-toolbar-card">', unsafe_allow_html=True)
 
     # 1. Full-Text Search Input Bar
     search_query = st.text_input(
-        "🔍 Full-Text Keyword Search",
+        "Full-Text Keyword Search",
         value="",
         placeholder="Type keyword or phrase to search raw review_text (e.g. graphics, lag, refund)...",
     )
@@ -159,7 +158,7 @@ else:
         st.markdown("<div style='margin-top: 26px;'></div>", unsafe_allow_html=True)
         csv_data = filtered_df.to_csv(index=False).encode("utf-8")
         st.download_button(
-            label="📥 Export Results CSV",
+            label="Export Results CSV",
             data=csv_data,
             file_name="steamsense_search_export.csv",
             mime="text/csv",
@@ -167,7 +166,7 @@ else:
         )
 
     total_results = len(filtered_df)
-    st.info(f"📊 Found **{format_number(total_results)}** matching reviews out of {format_number(len(df))} total records.")
+    st.info(f"Found **{format_number(total_results)}** matching reviews out of {format_number(len(df))} total records.")
 
     if total_results > 0:
         total_pages = math.ceil(total_results / rows_per_page)

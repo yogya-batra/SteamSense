@@ -110,10 +110,10 @@ def load_dataset_safe(file_path: str = DATA_PATH) -> Optional[pd.DataFrame]:
     try:
         return load_processed_data(file_path)
     except DataLoaderError as err:
-        st.error(f"⚠️ **Data Loading Error**: {err}")
+        st.error(f"**Data Loading Error**: {err}")
         return None
     except Exception as err:
-        st.error(f"🚨 **Unexpected System Error**: {err}")
+        st.error(f"**Unexpected System Error**: {err}")
         return None
 
 

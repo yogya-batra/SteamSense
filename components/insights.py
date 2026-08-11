@@ -76,7 +76,6 @@ def render_key_insights(df: pd.DataFrame) -> None:
             f"""
             <div class="insight-card">
                 <div class="insight-card-header">
-                    <div class="insight-card-icon">📊</div>
                     <div class="insight-card-title">Sentiment Distribution</div>
                 </div>
                 <div class="insight-card-value">Positive Dominance ({insights['pos_pct']})</div>
@@ -93,7 +92,6 @@ def render_key_insights(df: pd.DataFrame) -> None:
             f"""
             <div class="insight-card">
                 <div class="insight-card-header">
-                    <div class="insight-card-icon">📌</div>
                     <div class="insight-card-title">Most Discussed Topic</div>
                 </div>
                 <div class="insight-card-value">{insights['top_topic']}</div>
@@ -110,7 +108,6 @@ def render_key_insights(df: pd.DataFrame) -> None:
             f"""
             <div class="insight-card">
                 <div class="insight-card-header">
-                    <div class="insight-card-icon">🎮</div>
                     <div class="insight-card-title">Highest Volume Game</div>
                 </div>
                 <div class="insight-card-value">{insights['top_game']}</div>

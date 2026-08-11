@@ -6,7 +6,6 @@ from typing import Dict, List
 DATA_PATH: str = "data/processed/steam_reviews_topics.csv"
 FALLBACK_DATA_PATH: str = "data/processed/steam_reviews_sentiment.csv"
 CSS_PATH: str = "assets/styles.css"
-LOGO_PATH: str = "assets/logo.png"
 
 # Schema Validation Requirements
 REQUIRED_COLUMNS: List[str] = [
@@ -31,9 +30,9 @@ TOPIC_COLOR_PALETTE: List[str] = [
     "#6366F1", "#14B8A6", "#F97316", "#06B6D4", "#64748B"
 ]
 
-# CSS custom-property values per theme. Keys are kebab-case to match the
-# `--var-name` tokens already consumed throughout assets/styles.css — swapping
-# this dict at render time is the entire light/dark switch, no selectors change.
+# CSS custom-property values for the permanent enterprise light theme.
+# Keys are kebab-case to match the `--var-name` tokens consumed throughout
+# assets/styles.css. This is the single source of truth for all CSS variables.
 THEMES: Dict[str, Dict[str, str]] = {
     "light": {
         "bg-primary": "#F8F7F4",
@@ -55,50 +54,18 @@ THEMES: Dict[str, Dict[str, str]] = {
         "shadow-subtle": "0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02)",
         "shadow-hover": "0 6px 16px rgba(31, 35, 40, 0.10)",
     },
-    "dark": {
-        "bg-primary": "#12141A",
-        "bg-secondary": "#181B22",
-        "bg-card": "#1D2129",
-        "bg-hover": "#252A34",
-        "border-color": "#2B303B",
-        "border-hover": "#5B9BFF",
-        "text-primary": "#EDEEF0",
-        "text-secondary": "#A6ACB8",
-        "text-muted": "#767C89",
-        "accent-blue": "#5B9BFF",
-        "color-positive": "#34D399",
-        "color-negative": "#F87171",
-        "color-warning": "#FBBF24",
-        "badge-positive-bg": "#0F2E1D",
-        "badge-positive-text": "#4ADE80",
-        "radius-main": "10px",
-        "shadow-subtle": "0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25)",
-        "shadow-hover": "0 8px 20px rgba(0, 0, 0, 0.45)",
-    },
 }
 
 # Plotly figures need literal color values (not CSS var() refs), kept separate
 # from THEMES so chart code can pull exactly what plotly's API expects.
-CHART_THEME_TOKENS: Dict[str, Dict[str, str]] = {
-    "light": {
-        "template": "plotly_white",
-        "paper_bg": "#FFFFFF",
-        "grid_color": "#E7E2D9",
-        "text_color": "#5B6270",
-        "title_color": "#1F2328",
-        "muted_color": "#8A8F99",
-    },
-    "dark": {
-        "template": "plotly_dark",
-        "paper_bg": "#1D2129",
-        "grid_color": "#333844",
-        "text_color": "#A6ACB8",
-        "title_color": "#EDEEF0",
-        "muted_color": "#767C89",
-    },
+CHART_THEME_TOKENS: Dict[str, str] = {
+    "template": "plotly_white",
+    "paper_bg": "#FFFFFF",
+    "grid_color": "#E7E2D9",
+    "text_color": "#5B6270",
+    "title_color": "#1F2328",
+    "muted_color": "#8A8F99",
 }
-
-DEFAULT_THEME: str = "light"
 
 # Application Metadata
 APP_TITLE: str = "SteamSense"

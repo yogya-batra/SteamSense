@@ -29,20 +29,20 @@ code {
     padding: 1px 5px;
 }
 
-/* Global Application Styling */
-html, body, [class*="st-"] {
+/* Global Application Styling
+   NOTE: Do NOT include [class*="st-"] here. That wildcard catches every
+   Streamlit internal element — including the Material Symbols <span> inside
+   the sidebar toggle button — and overrides its font, causing icon ligatures
+   (e.g. keyboard_double_arrow_right) to render as raw text instead of icons. */
+html, body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: var(--text-primary) !important;
 }
 
-/* Preserve Streamlit Material Icons */
-.material-symbols-rounded,
-.material-symbols-outlined,
-[data-testid="stSidebarCollapseButton"] *,
-[data-testid="stHeader"] i,
-[class*="material-"] {
-    font-family: 'Material Symbols Rounded', 'Material Icons', sans-serif !important;
-}
+/* Sidebar Toggle — no custom CSS needed.
+   Streamlit's native Material Symbols icon renders correctly as long as
+   [class*="st-"] is NOT included in the global font-family rule above.
+   Any font-family override on st- elements hijacks Material Symbols ligatures. */
 
 .stApp {
     background-color: var(--bg-primary) !important;
@@ -421,33 +421,7 @@ div[data-testid="stPlotlyChart"]:hover {
     border-color: var(--border-hover);
 }
 
-/* 5c. Segmented Control (sidebar theme toggle) */
-div[data-testid="stButtonGroup"] [role="radiogroup"] {
-    background-color: var(--bg-secondary) !important;
-    border: 1px solid var(--border-color) !important;
-    border-radius: var(--radius-main) !important;
-    padding: 3px !important;
-    gap: 2px !important;
-}
 
-div[data-testid="stButtonGroup"] button {
-    background-color: transparent !important;
-    border: none !important;
-    color: var(--text-secondary) !important;
-    border-radius: 7px !important;
-    transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-div[data-testid="stButtonGroup"] button:hover {
-    color: var(--accent-blue) !important;
-}
-
-div[data-testid="stButtonGroup"] button[aria-checked="true"] {
-    background-color: var(--bg-card) !important;
-    color: var(--accent-blue) !important;
-    box-shadow: var(--shadow-subtle) !important;
-    font-weight: 600 !important;
-}
 
 /* 6. Sidebar Overrides */
 [data-testid="stSidebar"] {

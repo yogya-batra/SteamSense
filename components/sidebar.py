@@ -13,7 +13,7 @@ from utils.constants import (
     GITHUB_REPO,
 )
 from utils.data_loader import get_quick_stats
-from utils.helpers import format_number, get_theme, sync_theme_choice
+from utils.helpers import format_number
 
 
 def render_sidebar(df: Optional[pd.DataFrame] = None) -> None:
@@ -28,27 +28,13 @@ def render_sidebar(df: Optional[pd.DataFrame] = None) -> None:
             f"""
             <div style="padding-bottom: 12px; border-bottom: 1px solid var(--border-color); margin-bottom: 14px;">
                 <div class="sidebar-brand">{APP_TITLE}</div>
-                <div class="sidebar-sub">Steam Review Intelligence</div>
+                <div class="sidebar-sub">Steam Review Intelligence Dashboard</div>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-        # Appearance / theme toggle. `default` is seeded from the durable
-        # "app_theme" session_state entry (get_theme()) on every render, and
-        # the widget's own key is intentionally different -- see
-        # sync_theme_choice()'s docstring for why.
-        st.markdown('<div class="sidebar-section-title">Appearance</div>', unsafe_allow_html=True)
-        selected_theme = st.segmented_control(
-            "Theme",
-            options=["Light", "Dark"],
-            default=get_theme().capitalize(),
-            key="theme_toggle_widget",
-            label_visibility="collapsed",
-        )
-        sync_theme_choice(selected_theme)
-
-        st.markdown("<div style='margin-top: 16px;'></div>", unsafe_allow_html=True)
+        st.markdown("<div style='margin-top: 4px;'></div>", unsafe_allow_html=True)
 
         # Dataset Summary
         st.markdown('<div class="sidebar-section-title">Dataset Summary</div>', unsafe_allow_html=True)
@@ -77,7 +63,7 @@ def render_sidebar(df: Optional[pd.DataFrame] = None) -> None:
             <div style="font-size: 0.775rem; color: var(--text-muted);">
                 <div><b>Version</b>: {APP_VERSION}</div>
                 <div><b>Author</b>: {APP_AUTHOR}</div>
-                <div style="margin-top: 4px;"><a href="{GITHUB_REPO}" target="_blank" style="color: var(--accent-blue); text-decoration: none;">GitHub Repository →</a></div>
+                <div style="margin-top: 4px;"><a href="{GITHUB_REPO}" target="_blank" style="color: var(--accent-blue); text-decoration: none;">GitHub Repository</a></div>
             </div>
             """,
             unsafe_allow_html=True,

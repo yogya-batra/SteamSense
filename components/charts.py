@@ -7,12 +7,11 @@ import plotly.express as px
 import plotly.graph_objects as go
 
 from utils.constants import CHART_THEME_TOKENS, SENTIMENT_COLORS
-from utils.helpers import get_theme
 
 
 def _tokens() -> Dict[str, str]:
-    """Return the literal Plotly color tokens for the active theme."""
-    return CHART_THEME_TOKENS[get_theme()]
+    """Return the Plotly color tokens for the enterprise light theme."""
+    return CHART_THEME_TOKENS
 
 
 def _empty_figure(message: str, t: Dict[str, str]) -> go.Figure:

@@ -17,7 +17,6 @@ from utils.helpers import format_number, format_percentage, format_score, render
 # 1. Page Configuration
 st.set_page_config(
     page_title="Game Explorer | SteamSense",
-    page_icon="🎮",
     layout="wide",
 )
 
@@ -34,7 +33,7 @@ render_sidebar(df)
 st.markdown(
     """
     <div style="padding: 4px 0 16px 0;">
-        <h1 style="font-size: 1.6rem; font-weight: 700; color: var(--text-primary); margin: 0;">🎮 Game Comparative Explorer</h1>
+        <h1 style="font-size: 1.6rem; font-weight: 700; color: var(--text-primary); margin: 0;">Game Comparative Explorer</h1>
         <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 4px;">
             Select a Steam game to analyze its sentiment profile, top user discussion topics, and individual reviews.
         </p>
@@ -44,14 +43,14 @@ st.markdown(
 )
 
 if df is None or df.empty:
-    st.warning("⚠️ Dataset not available. Please verify dataset file.")
+    st.warning("Dataset not available. Please verify dataset file.")
 else:
     # Get games ordered by review volume
     game_volumes = df["app_name"].value_counts()
     available_games = game_volumes.index.tolist()
 
     selected_game = st.selectbox(
-        "🎮 Select Game to Analyze:",
+        "Select Game to Analyze:",
         options=available_games,
         index=0,
     )

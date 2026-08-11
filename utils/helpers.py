@@ -1,11 +1,11 @@
 """Helper functions for formatting and data processing in Streamlit frontend."""
 
 import os
-from typing import List, Optional
+from typing import List, Optional  # Optional retained for apply_filters signature
 import pandas as pd
 import streamlit as st
 
-from utils.constants import DEFAULT_THEME, THEMES
+from utils.constants import THEMES
 
 
 def format_number(val: int) -> str:
@@ -134,58 +134,16 @@ def load_css(css_path: str) -> Optional[str]:
         return f.read()
 
 
-def get_theme() -> str:
-    """Return the active theme name ('light' or 'dark') for this render.
-
-    Reads two session_state entries, in order:
-
-    1. The toggle widget's own key ("theme_toggle_widget"). Streamlit updates
-       a widget's session_state entry the instant the user interacts with it
-       -- before the script even starts re-running -- so this reflects a
-       just-clicked change immediately, even though render_theme_css() runs
-       earlier in the script than the widget itself.
-    2. The durable "app_theme" entry as a fallback, for the first render of a
-       freshly-navigated-to page: this app's page navigation resets a
-       *widget-keyed* session_state entry to its `default` (confirmed
-       empirically -- plain entries persist fine, widget-bound ones don't),
-       so the widget's own key is briefly unset right after a page switch.
-
-    Returns:
-        "light" or "dark".
-    """
-    choice = st.session_state.get("theme_toggle_widget") or st.session_state.get(
-        "app_theme", DEFAULT_THEME.capitalize()
-    )
-    theme = str(choice).lower()
-    return theme if theme in THEMES else DEFAULT_THEME
-
-
-def sync_theme_choice(selected: Optional[str]) -> None:
-    """Persist the sidebar theme toggle's value into the durable theme key.
-
-    Call this right after rendering the toggle widget on every page. Safe to
-    call unconditionally -- when the user hasn't touched the toggle this run,
-    `selected` just echoes the current value back.
-
-    Args:
-        selected: The toggle widget's current return value.
-    """
-    if selected:
-        st.session_state["app_theme"] = selected
-
-
 def render_theme_css(css_path: str) -> None:
-    """Inject the active theme's CSS variables plus the base stylesheet.
+    """Inject the enterprise light theme CSS variables plus the base stylesheet.
 
-    The base stylesheet (assets/styles.css) only ever reads `var(--token)`
-    values, so swapping which variable block renders is the entire
-    light/dark switch -- no selector-level duplication needed.
+    The base stylesheet (assets/styles.css) reads `var(--token)` values;
+    this function writes the light-theme token block once on every page load.
 
     Args:
         css_path: Path to the base CSS file.
     """
-    theme = get_theme()
-    tokens = THEMES[theme]
+    tokens = THEMES["light"]
     var_lines = "\n".join(f"    --{name}: {value};" for name, value in tokens.items())
     overrides = f":root {{\n{var_lines}\n}}\n"
 

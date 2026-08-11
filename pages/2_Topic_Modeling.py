@@ -24,7 +24,6 @@ from utils.helpers import (
 # 1. Page Configuration
 st.set_page_config(
     page_title="Topic Modeling | SteamSense",
-    page_icon="📌",
     layout="wide",
 )
 
@@ -41,7 +40,7 @@ render_sidebar(df)
 st.markdown(
     """
     <div style="padding: 4px 0 16px 0;">
-        <h1 style="font-size: 1.6rem; font-weight: 700; color: var(--text-primary); margin: 0;">📌 LDA Topic Modeling & Cluster Discovery</h1>
+        <h1 style="font-size: 1.6rem; font-weight: 700; color: var(--text-primary); margin: 0;">LDA Topic Modeling & Cluster Discovery</h1>
         <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 4px;">
             Explore extracted Latent Dirichlet Allocation (LDA) topic categories, sentiment cross-tabulations, and cluster representative reviews.
         </p>
@@ -51,7 +50,7 @@ st.markdown(
 )
 
 if df is None or df.empty:
-    st.warning("⚠️ Dataset not available. Please verify dataset file.")
+    st.warning("Dataset not available. Please verify dataset file.")
 else:
     total_reviews = len(df)
     num_topics = df["dominant_topic"].nunique() if "dominant_topic" in df.columns else 0
