@@ -1,0 +1,6 @@
+pandas
+numpy
+nltk
+plotly
+pytest
+streamlit

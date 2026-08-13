@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+
+# IDE
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+
+# Python cache
+.pytest_cache/
+
+# Raw dataset
+data/raw/
+
+# Intermediate processed datasets
+data/processed/steam_reviews_cleaned.csv
+data/processed/steam_reviews_sample.csv
+data/processed/steam_reviews_sentiment.csv
+
+# OS files
+.DS_Store
+Thumbs.db
